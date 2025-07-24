@@ -1,0 +1,18 @@
+# slurm/config.yaml
+# Ce fichier configure la manière dont Snakemake soumet les tâches à SLURM.
+
+# Commande de soumission à SLURM.
+# Snakemake remplacera automatiquement les variables comme {threads} et {resources.mem_mb}.
+cluster: "sbatch --partition=agap_long --mem={resources.mem_mb:-4000} --cpus-per-task={threads:-1} --output=logs/slurm/rule_{rule}-%j.out --error=logs/slurm/rule_{rule}-%j.err"
+
+# Nombre maximum de tâches à soumettre simultanément.
+jobs: 100
+
+# Temps d'attente (en secondes) pour que les fichiers apparaissent sur le système de fichiers partagé.
+latency-wait: 60
+
+# Relance les tâches incomplètes si le workflow est interrompu.
+rerun-incomplete: true
+
+# Continue l'exécution des tâches indépendantes même si une tâche échoue.
+keep-going: true

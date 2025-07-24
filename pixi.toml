@@ -1,0 +1,16 @@
+# pixi.toml
+# Définit l'environnement logiciel pour le workflow d'hétérozygotie.
+
+[project]
+name = "het-comparison-workflow"
+version = "0.1.0"
+description = "A Snakemake workflow for heterozygosity comparison using Pixi."
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64"]
+
+[dependencies]
+# Spécifiez ici les versions exactes pour une reproductibilité parfaite.
+snakemake = ">=8.0"
+bwa = ">=0.7.17"
+samtools = ">=1.19"
+bcftools = ">=1.19"

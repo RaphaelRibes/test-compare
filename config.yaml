@@ -1,0 +1,40 @@
+# config.yaml
+# Fichier de configuration pour le workflow de comparaison d'hétérozygotie
+
+# --- CHEMINS D'ACCÈS ---
+# Paths
+
+# Références
+# Spécifiez les chemins vers vos deux fichiers de référence au format FASTA.
+# Specify the paths to your two reference files in FASTA format.
+ref_A17: "path/to/your/A17_reference.fasta"
+ref_asm: "path/to/your/assembled_genome.fasta"
+
+# Échantillons
+# Donnez un nom à votre échantillon et spécifiez les chemins vers les fichiers FASTQ (paired-end).
+# Name your sample and specify the paths to the FASTQ files (paired-end).
+samples:
+  my_sample:
+    r1: "path/to/your/reads_R1.fastq.gz"
+    r2: "path/to/your/reads_R2.fastq.gz"
+
+# --- PARAMÈTRES DE FILTRAGE ---
+# Filtering Parameters
+
+# Filtre BCFtools pour isoler les sites avec un excès d'hétérozygotie résiduelle.
+# C'est ici que nous appliquons la logique discutée précédemment.
+# BCFtools filter to isolate sites with an excess of residual heterozygosity.
+# This is where we apply the logic discussed previously.
+#
+# TYPE="snp": On ne garde que les SNPs.
+# N_ALT=1: On ne garde que les sites bi-alléliques.
+# F_MISSING <= 0.5: Moins de 50% de données manquantes par site.
+# INFO/MAF > 0.01: Fréquence de l'allèle mineur > 1% pour filtrer les erreurs potentielles.
+# INFO/Fis < 0: Coefficient de consanguinité (Fis) négatif, indiquant un excès d'hétérozygotes.
+het_filter_options: 'TYPE="snp" & N_ALT=1 & F_MISSING <= 0.5 & INFO/MAF > 0.01 & INFO/Fis < 0'
+
+# --- RÉPERTOIRES DE SORTIE ---
+# Output directories
+# Tous les résultats seront organisés dans ce répertoire.
+# All results will be organized in this directory.
+output_dir: "results"
