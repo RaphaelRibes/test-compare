@@ -6,13 +6,13 @@
 
 # Références (nécessaires pour la normalisation des VCF)
 # Specify the paths to your two reference files in FASTA format.
-ref_A17: "path/to/your/A17_reference.fasta"
-ref_asm: "path/to/your/assembled_genome.fasta"
+ref_A17: "/storage/replicated/cirad/projects/GE2POP/REFERENCES/MEDICAGO/truncat/genomeA17v5/MtrunA17r5.0-20161119-ANR.genome.fasta"
+ref_asm: "/storage/replicated/cirad/projects/GE2POP/2024_AGRODIV/02_results/03_results_on_assembly/03_scaffolds/ESP099/sorted/ESP099-M.truncatula.fa"
 
 # Fichiers VCF (VOS FICHIERS EN ENTRÉE)
 # Provide the paths to your two existing VCF files.
-vcf_A17: "path/to/your/A17.vcf.gz"
-vcf_asm: "path/to/your/assembled.vcf.gz"
+vcf_A17: "/storage/replicated/cirad/projects/GE2POP/2024_AGRODIV/02_results/05_results_on_calling/A17-vs-short_reads/ESP099/joint_calls.vcf.gz"
+vcf_asm: "/storage/replicated/cirad/projects/GE2POP/2024_AGRODIV/02_results/05_results_on_calling/assembly-vs-short_reads/ESP099/joint_calls.vcf.gz"
 
 # --- PARAMÈTRES DE FILTRAGE ---
 # Filtering Parameters
